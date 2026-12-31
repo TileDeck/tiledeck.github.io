@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install TileDeck</title>
+<meta name="description" content="See your Etlab attendance and timetable on your home screen. Free, for Android.">
+<meta property="og:title" content="Install TileDeck">
+<meta property="og:description" content="See your Etlab attendance and timetable on your home screen. Free, for Android.">
+<meta property="og:image" content="https://tiledeck.github.io/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://tiledeck.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+:root{--page:#fff;--ink:#0f0f0f;--quiet:#5a5a5a;--card:#f3f3f3;--line:#d8d8d8;--panel:#dbe1ff}
+@media (prefers-color-scheme:dark){:root{--page:#111;--ink:#fff;--quiet:#b4b4b4;--card:#262626;--line:#3a3a3a;--panel:#2f4578}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.45 "Google Sans Flex","Google Sans",Roboto,system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:20px 20px 40px}
+.name{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.name img{width:36px;height:36px;border-radius:10px}
+h1{font-size:31px;line-height:1.15;letter-spacing:-.5px;margin:20px 0 8px}
+h2{font-size:21px;margin:32px 0 12px}
+p{margin:0;color:var(--quiet)}
+.pics{background:var(--panel);border-radius:20px;padding:14px;margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pics img{width:100%;display:block}.pics .wide{grid-column:1/3}
+.button{display:block;background:var(--ink);color:var(--page);text-align:center;text-decoration:none;font-weight:600;font-size:18px;padding:17px;border-radius:14px}
+.small{font-size:14px;text-align:center;margin-top:10px}
+a{color:inherit}
+ol{list-style:none;padding:0;margin:0;counter-reset:n;display:grid;gap:18px}
+li{counter-increment:n;display:grid;grid-template-columns:32px 1fr;gap:14px}
+li:before{content:counter(n);width:32px;height:32px;border-radius:50%;background:var(--card);font-weight:700;display:grid;place-items:center}
+li b{display:block}ol:not(.steps) span{color:var(--quiet);font-size:15px}
+.note{background:var(--card);border-radius:14px;padding:16px;margin-top:20px;font-size:15px}
+.note b{display:block;color:var(--ink)}
+/* iPhone guide: small drawings of each screen. They stay light, like the screens they show. */
+.steps li{display:block;margin-bottom:16px;background:var(--card);border-radius:20px;padding:18px}
+.steps li:before{display:none}
+.steps h3{display:flex;gap:12px;align-items:center;margin:0 0 4px;font-size:18px;line-height:1.25}
+.steps h3 i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--page);font:700 15px/30px system-ui;text-align:center}
+.steps p{font-size:16px;margin-bottom:14px}
+.steps .button{width:100%;border:0;font-family:inherit;cursor:pointer}
+.pic{position:relative;height:236px;max-width:300px;margin:auto;background:#fff;color:#111;border:7px solid #1c1c1e;overflow:hidden;font:13px/1.3 system-ui,sans-serif}
+.pic.top{border-bottom:0;border-radius:34px 34px 0 0}.pic.end{border-top:0;border-radius:0 0 34px 34px}.pic.gray{background:#f2f2f7}
+.pic.home{background:linear-gradient(150deg,#8fb7e8,#c9b6e4 60%,#f1c6b4)}
+.pic>*{position:absolute}
+.tap{box-shadow:0 0 0 3px #ff6a00,0 0 0 9px #ff6a0040}
+.round{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 1px 6px #0003}
+.round.tap,.pill.tap{box-shadow:0 0 0 3px #ff6a00,0 0 0 9px #ff6a0040}
+.pill{background:#fff;border-radius:18px;padding:8px 14px;font-weight:600;white-space:nowrap;box-shadow:0 1px 6px #0002}
+.tile{width:124px;height:62px;border-radius:13px}
+.bar{left:14px;right:14px;bottom:20px;height:46px;border-radius:23px;background:#f4f4f6;box-shadow:0 1px 8px #0002;display:flex;justify-content:space-between;align-items:center;padding:0 6px}
+.bar span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.code{left:14px;right:10px;font:11px/1.6 ui-monospace,Menlo,monospace;color:#7a8290;white-space:pre;overflow:hidden}
+.box{left:14px;right:14px;background:#fff;border-radius:14px;overflow:hidden}
+.box div{display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid #e6e6ea}.box div:last-child{border:0}.box em{font-style:normal;color:#8a8a90}.box .tap{border-radius:14px}
+.app{width:50px;height:50px;border-radius:12px;background:#ffffff70}
+.scr{background:#16294f;color:#cfe0ff;display:grid;place-items:center;font:700 19px ui-monospace,Menlo,monospace}
+.menu{background:#f8f8fa;border-radius:13px;width:170px;box-shadow:0 4px 18px #0003}.menu div{padding:9px 14px;border-bottom:1px solid #e2e2e6}.menu div:last-child{border:0}.menu .tap{border-radius:10px;font-weight:600}
+.widget{border-radius:18px;background:#fff;display:block}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:10px 0;border-top:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600;width:84px}
+code{font:14px ui-monospace,Menlo,monospace}
+[data-for]{display:none}
+.android [data-for~=android],.iphone [data-for~=iphone],.computer [data-for~=computer]{display:block}
+</style>
+</head>
+<body>
+<main>
+<div class="name"><img src="icon.png" alt="">TileDeck</div>
+<h1>Your attendance, on your home screen</h1>
+<p>Works with your Etlab login. Free, with no ads.</p>
+<div class="pics"><img src="preview_total_ring.png" alt="Widget showing total attendance"><img src="preview_up_next.png" alt="Widget showing the next classes"><img class="wide" src="preview_rings_advice.png" alt="Widget showing attendance in six subjects and how many classes you can skip"></div>
+
+<div data-for="android">
+<a class="button" href="https://github.com/shreyasskdev/tiledeck-widgets/releases/latest/download/app-arm64-v8a-release.apk">Download for Android</a>
+<p class="small">About 5 MB. Needs Android 8 or newer.</p>
+<h2>How to install</h2>
+<ol>
+<li><div><b>Tap Download</b><span>If your browser asks whether to keep the file, keep it.</span></div></li>
+<li><div><b>Open the downloaded file</b><span>Tap the download notification, or look in your Downloads.</span></div></li>
+<li><div><b>Allow the install</b><span>The first time, Android asks for permission. Tap Settings, turn on “Allow from this source”, then go back.</span></div></li>
+<li><div><b>Tap Install, then sign in</b><span>Use the same username and password as Etlab.</span></div></li>
+</ol>
+<div class="note"><b>Why does Android ask?</b>TileDeck isn't on the Play Store, so Android checks with you first. Only install it from this page.</div>
+<p class="small" style="margin-top:20px">Says it can't be installed? <a href="https://github.com/shreyasskdev/tiledeck-widgets/releases/latest/download/app-armeabi-v7a-release.apk">Try the version for older phones</a></p>
+</div>
+
+<div data-for="iphone">
+<h2 style="margin-top:0">Set it up on iPhone</h2>
+<p>There's no iPhone app yet, but you can have the widgets. It takes 11 short steps, and you only do them once.</p>
+<ol class="steps" style="margin-top:18px;gap:0">
+<li><h3><i>1</i>Install Scriptable</h3><p>A free app from the App Store that can run our widgets. It needs iOS 17 or newer.</p><a class="button" href="https://apps.apple.com/app/scriptable/id1405459188">Open the App Store</a></li>
+<li><h3><i>2</i>Copy the TileDeck script</h3><p>This is the code that draws the widgets. You don't need to read or change it.</p><button class="button" id="copy" type="button">Copy the script</button><p class="small" id="copied" role="status" style="margin-bottom:0"></p></li>
+<li><h3><i>3</i>Open Scriptable and tap +</h3><p>The plus button is at the bottom of the screen.</p><div class="pic end" aria-hidden="true"><div class="tile" style="left:12px;top:8px;background:#6a5be0"></div><div class="tile" style="right:12px;top:8px;background:#17b3c4"></div><div class="tile" style="left:12px;top:80px;background:#f08228"></div><div class="tile" style="right:12px;top:80px;background:#93c23a"></div><div class="round tap" style="left:50%;margin-left:-24px;bottom:22px;width:48px;height:48px;font-size:28px">+</div></div></li>
+<li><h3><i>4</i>Paste the script</h3><p>Hold your finger on the empty page, then tap Paste. If iPhone asks, allow it.</p><div class="pic top" aria-hidden="true"><div class="round" style="left:12px;top:14px;font-size:16px">&#10005;</div><b style="left:0;right:0;top:23px;text-align:center">Untitled Script</b><div class="code" style="top:66px">1</div><div class="pill tap" style="left:60px;top:98px;background:#2c2c2e;color:#fff;border-radius:12px">Paste</div></div></li>
+<li><h3><i>5</i>Name it TileDeck</h3><p>Tap the settings icon at the bottom left, tap Name and type TileDeck. Then close the settings.</p><div class="pic end" aria-hidden="true"><div class="code" style="top:4px">// TileDeck for iPhone and iPad.
+// Runs in Scriptable
+
+const SAFE = 75
+const DUTY_LEAVE = true
+const MINUTES = 30</div><div class="bar"><span class="tap"><svg width="17" height="15" viewBox="0 0 17 15"><rect x="0" y="0" width="17" height="6.5" rx="3.2"/><circle cx="4" cy="3.2" r="2" fill="#fff"/><rect x="0" y="8.5" width="17" height="6.5" rx="3.2"/><circle cx="13" cy="11.7" r="2" fill="#fff"/></svg></span><span class="">&#9654;&#xFE0E;</span></div></div><div style="height:12px"></div><div style="height:180px" class="pic top gray" aria-hidden="true"><div class="round" style="left:12px;top:14px;font-size:16px">&#10005;</div><b style="left:0;right:0;top:23px;text-align:center">Script Settings</b><div class="box" style="top:74px;overflow:visible"><div class="tap"><span>Name</span><em style="color:#111">TileDeck</em></div><div><span>Icon</span><em>&#8250;</em></div></div></div></li>
+<li><h3><i>6</i>Tap the play button</h3><p>It's at the bottom right. Then choose your college from the list.</p><div class="pic end" aria-hidden="true"><div class="code" style="top:4px">// TileDeck for iPhone and iPad.
+// Runs in Scriptable
+
+const SAFE = 75
+const DUTY_LEAVE = true
+const MINUTES = 30</div><div class="bar"><span class=""><svg width="17" height="15" viewBox="0 0 17 15"><rect x="0" y="0" width="17" height="6.5" rx="3.2"/><circle cx="4" cy="3.2" r="2" fill="#fff"/><rect x="0" y="8.5" width="17" height="6.5" rx="3.2"/><circle cx="13" cy="11.7" r="2" fill="#fff"/></svg></span><span class="tap">&#9654;&#xFE0E;</span></div></div></li>
+<li><h3><i>7</i>Sign in</h3><p>Use the same username and password as Etlab. They stay on your iPhone and go only to your college's Etlab.</p><div class="pic gray" style="border-radius:34px" aria-hidden="true"><div class="box" style="top:26px;left:26px;right:26px;padding:16px 14px;text-align:center;box-shadow:0 4px 18px #0002"><b>Sign in to Etlab</b><div style="border:1px solid #d5d5da;border-radius:8px;margin:12px 0 8px;padding:7px 10px"><em>Username</em></div><div style="border:1px solid #d5d5da;border-radius:8px;padding:7px 10px"><em>Password</em></div><div style="border:0;padding:14px 12px 0"><span>Cancel</span><b style="color:#0a6cff">Sign in</b></div></div></div></li>
+<li><h3><i>8</i>Add a widget</h3><p>Go to your home screen and hold an empty spot until the apps wiggle. Tap Edit at the top, then Add Widget.</p><div class="pic top home" aria-hidden="true"><div class="app" style="left:18px;top:66px"></div><div class="app" style="left:80px;top:66px"></div><div class="app" style="left:142px;top:66px"></div><div class="app" style="left:204px;top:66px"></div><div class="pill tap" style="left:14px;top:16px;padding:6px 14px">Edit</div><div class="menu" style="left:14px;top:62px"><div class="tap">Add Widget</div><div>Customize</div><div>Edit Pages</div></div></div></li>
+<li><h3><i>9</i>Choose Scriptable</h3><p>Search for Scriptable, swipe to the size you want and tap Add Widget.</p><div class="pic end gray" aria-hidden="true"><div class="app scr" style="left:18px;top:8px;width:38px;height:38px;font-size:14px">{ }</div><b style="left:66px;top:18px">Scriptable</b><div class="widget" style="left:50%;margin-left:-50px;top:56px;width:100px;height:100px;background:#16294f"></div><div class="tap" style="left:40px;right:40px;bottom:22px;background:#0a6cff;color:#fff;border-radius:22px;text-align:center;font-weight:600;padding:10px">+ Add Widget</div></div></li>
+<li><h3><i>10</i>Hold the new widget</h3><p>It starts out blank. Hold it, then tap Edit Widget.</p><div class="pic home" style="border-radius:34px" aria-hidden="true"><div class="widget" style="left:18px;top:18px;width:104px;height:104px;background:#16294f"></div><div class="menu" style="left:18px;top:134px"><div class="tap">Edit Widget</div><div>Remove Widget</div></div></div></li>
+<li><h3><i>11</i>Set Script to TileDeck</h3><p>Tap Script and choose TileDeck. Tap outside the box to finish, and your attendance appears.</p><div class="pic gray" style="border-radius:34px" aria-hidden="true"><b style="left:0;right:0;top:20px;text-align:center">Scriptable</b><div class="box" style="top:52px;overflow:visible"><div class="tap"><span>Script</span><b style="color:#0a6cff">TileDeck</b></div><div><span>When Interacting</span><em>Open App</em></div><div><span>Parameter</span><em>Text</em></div></div></div><div class="pics" style="margin:14px 0 0"><img class="wide" src="preview_rings_advice.png" alt="The finished widget with six subjects"></div></li>
+</ol>
+<h2>Try another design</h2>
+<p style="margin-bottom:14px">In step 11, type one of these words in Parameter:</p>
+<table><tr><td>Small</td><td><code>total</code>, <code>next</code>, <code>urgent</code></td></tr><tr><td>Medium</td><td><code>rings</code>, <code>list</code>, <code>day</code></td></tr><tr><td>Large</td><td><code>bars</code>, <code>day</code></td></tr></table>
+<div class="note"><b>Still new on iPhone</b>We haven't tested this on a real iPhone yet, and your screens may look a little different from the drawings. <a href="https://github.com/shreyasskdev/tiledeck-widgets/issues">Tell us if a step doesn't work</a>.</div>
+</div>
+
+<div data-for="computer">
+<div class="note"><b>Open this page on your Android phone</b>TileDeck is a phone app. Send yourself this link, then open it there.</div>
+</div>
+
+<p class="small" style="margin-top:28px">Unofficial. Not affiliated with Etlab, Etuwa Concepts or any college. <a href="https://github.com/shreyasskdev/tiledeck-widgets">Source code</a></p>
+</main>
+<script>
+var ua = navigator.userAgent, as = new URLSearchParams(location.search).get('as'); // ?as=iphone previews a version
+document.documentElement.className = as || (/Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/i.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? 'iphone' : 'computer');
+// iPhone: the script is loaded early, because Safari only allows copying straight after a tap.
+if (document.documentElement.className === 'iphone') {
+  var file = 'https://raw.githubusercontent.com/shreyasskdev/tiledeck-widgets/main/ios/TileDeck.js', script = '';
+  var button = document.getElementById('copy'), message = document.getElementById('copied');
+  var load = function () { return fetch(file).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (text) { script = text; }); };
+  var failed = function () { message.innerHTML = 'That didn\'t work. <a href="' + file + '">Open the script</a>, then select all of it and copy.'; };
+  load().catch(function () {});
+  button.onclick = function () {
+    if (!script) { message.textContent = 'Loading the script. Tap Copy again in a moment.'; load().catch(failed); return; }
+    try {
+      navigator.clipboard.writeText(script).then(function () { button.textContent = 'Copied'; message.textContent = 'Now open Scriptable.'; }, failed);
+    } catch (e) { failed(); }
+  };
+}
+</script>
+</body>
+</html>
